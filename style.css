@@ -1,0 +1,202 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&family=Orbitron:wght@400;500;700&family=Space+Mono&display=swap');
+
+:root {
+    /* Colors */
+    --color-primary: #5A2D8E; /* Deep Time/Space Purple */
+    --color-secondary: #00BCD4; /* Techy Cyan */
+    --color-accent: #FFD700; /* Gold for warnings/highlights */
+    --color-text: #E0E0E0; /* Light grey for content */
+    --color-text-dark: #2C2C2C; /* Dark grey for light backgrounds (if any) */
+    --color-background: #1A1A2E; /* Dark Cosmic Blue/Purple */
+    --color-background-light: #2E2E4A; /* Slightly lighter background variant */
+    --color-border: rgba(0, 188, 212, 0.2); /* Subtle border color */
+
+    /* Fonts */
+    --font-heading: 'Orbitron', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'Space Mono', monospace;
+
+    /* Transitions */
+    --transition-duration: 0.3s;
+    --transition-ease: ease-in-out;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--color-text);
+    background-color: var(--color-background);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Selection Style */
+::selection {
+    background-color: var(--color-secondary);
+    color: var(--color-background);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-background-light);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-primary);
+    border-radius: 10px;
+    transition: background var(--transition-duration) var(--transition-ease);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-secondary);
+}
+
+/* --- Animations --- */
+
+/* Glitch Effect */
+@keyframes glitch-effect {
+    0% { transform: translate(0); opacity: 1; filter: blur(0); }
+    10% { transform: translate(-2px, -2px); opacity: 0.8; filter: blur(0.5px); }
+    20% { transform: translate(2px, 2px); opacity: 0.8; }
+    30% { transform: translate(-1px, 1px); opacity: 0.9; filter: blur(0.2px); }
+    40% { transform: translate(1px, -1px); opacity: 0.9; }
+    50% { transform: translate(-2px, 0); opacity: 0.7; }
+    60% { transform: translate(2px, 0); opacity: 0.7; filter: blur(0.5px); }
+    70% { transform: translate(0, -2px); opacity: 0.8; }
+    80% { transform: translate(0, 2px); opacity: 0.8; }
+    90% { transform: translate(1px, 0); opacity: 0.9; }
+    100% { transform: translate(0); opacity: 1; filter: blur(0); }
+}
+
+.animate-glitch {
+    animation: glitch-effect 0.8s infinite alternate;
+}
+
+/* Subtle Time Drift for Backgrounds (for elements with background-size > 100%) */
+@keyframes time-drift {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 100% 100%; }
+}
+
+.animate-time-drift {
+    background-size: 200% 200%; /* Important for the animation to work */
+    animation: time-drift 30s linear infinite alternate;
+}
+
+/* Scanline Overlay Effect (for a techy screen look) */
+@keyframes scanline {
+    0% { background-position: 0 0; }
+    100% { background-position: 0 100%; }
+}
+
+.scanline-overlay {
+    position: relative;
+    overflow: hidden; /* Ensures scanlines don't bleed out */
+}
+
+.scanline-overlay::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        rgba(0, 188, 212, 0.05) 1px, /* subtle blue scanline */
+        transparent 2px,
+        transparent 3px
+    );
+    background-size: 100% 12px; /* Adjust line height and spacing */
+    animation: scanline 8s linear infinite; /* Slower animation */
+    opacity: 0.3; /* Subtle presence */
+}
+
+/* Pulsating Glow (e.g., for active elements or logos) */
+@keyframes pulse-glow {
+    0% { box-shadow: 0 0 5px var(--color-secondary), 0 0 10px var(--color-secondary); }
+    50% { box-shadow: 0 0 15px var(--color-secondary), 0 0 25px var(--color-secondary), 0 0 40px var(--color-secondary); }
+    100% { box-shadow: 0 0 5px var(--color-secondary), 0 0 10px var(--color-secondary); }
+}
+
+.animate-pulse-glow {
+    animation: pulse-glow 2s infinite ease-in-out;
+}
+
+/* Text Reveal (Typewriter Effect) - base styles */
+@keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+@keyframes blink-caret {
+    from, to { border-color: transparent; }
+    50% { border-color: var(--color-secondary); }
+}
+
+.typewriter-text {
+    display: inline-block;
+    border-right: 0.15em solid var(--color-secondary); /* The blinking caret */
+    font-family: var(--font-mono); /* Monospace font often used for this */
+    /* Use with Tailwind classes like .overflow-hidden, .whitespace-nowrap */
+    /* Animation usually controlled by JS for specific text lengths */
+}
+
+/* Text Gradient Shift for headings */
+@keyframes text-gradient-shift {
+    to { background-position: 200% center; }
+}
+
+.text-gradient-time {
+    background: linear-gradient(90deg, var(--color-primary), var(--color-secondary), var(--color-primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-size: 200% auto;
+    animation: text-gradient-shift 8s linear infinite;
+}
+
+/* Custom font utility classes */
+.font-heading {
+    font-family: var(--font-heading);
+}
+
+.font-mono {
+    font-family: var(--font-mono);
+}
+
+/* Custom color utility classes (aliasing root variables for convenience) */
+.text-primary { color: var(--color-primary); }
+.text-secondary { color: var(--color-secondary); }
+.text-accent { color: var(--color-accent); }
+.text-dark { color: var(--color-text-dark); }
+
+.bg-primary { background-color: var(--color-primary); }
+.bg-secondary { background-color: var(--color-secondary); }
+.bg-background { background-color: var(--color-background); }
+.bg-background-light { background-color: var(--color-background-light); }
+
+.border-primary { border-color: var(--color-primary); }
+.border-secondary { border-color: var(--color-secondary); }
+.border-accent { border-color: var(--color-accent); }
+.border-custom { border-color: var(--color-border); }
+
+/* Utility to hide content from screen readers but not visually */
+.sr-only:not(:focus):not(:active) {
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+}
